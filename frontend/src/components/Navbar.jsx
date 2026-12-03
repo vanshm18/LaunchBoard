@@ -3,6 +3,7 @@ import { FaBars } from "react-icons/fa6";
 
 import logo from "../assets/logo.png"
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
 
@@ -27,8 +28,11 @@ const Navbar = () => {
       </div>
 
       <div className="w-1/2 sm:w-1/4 flex justify-end gap-4 sm:gap-0 sm:justify-evenly items-center">
-        <button className="hidden h-8 md:h-9 sm:flex items-center text-xs md:text-sm px-4 py-2 font-medium rounded-lg bg-blue-500 text-white sm:bg-white sm:text-black hover:bg-blue-500 hover:text-white cursor-pointer">Sign In</button>
-        <button className="hidden h-8 md:h-9 sm:flex items-center text-xs md:text-sm px-4 py-2 text-white font-medium rounded-lg border bg-blue-500 hover:bg-blue-600 cursor-pointer">Try Demo</button>
+        <Link to="/register" className="hidden sm:flex gap-6">
+          <button className="hidden h-8 md:h-9 sm:flex items-center text-xs md:text-sm px-4 py-2 font-medium rounded-lg bg-blue-500 text-white sm:bg-white sm:text-black hover:bg-blue-500 hover:text-white cursor-pointer">Sign In</button>
+          <button className="hidden h-8 md:h-9 sm:flex items-center text-xs md:text-sm px-4 py-2 text-white font-medium rounded-lg border bg-blue-500 hover:bg-blue-600 cursor-pointer">Try Demo</button>      
+        </Link>
+
         <FaBars 
           className="flex sm:hidden mr-6 text-xl"
           onClick={() => {
@@ -56,7 +60,9 @@ const Navbar = () => {
           <hr className="text-gray-400 mx-4"></hr>
 
           <div className="flex justify-center m-4 ">
-            <button className="w-full h-10 rounded-3xl bg-blue-500 text-xl text-gray-100">Sign In</button>
+            <Link to="/register" className="w-full">
+              <button className="w-full h-10 rounded-3xl bg-blue-500 text-xl text-gray-100">Sign In</button>
+            </Link>
           </div>
 
           <div className="flex flex-col ml-6 gap-6 font-semibold">

@@ -37,7 +37,7 @@ const FAQ = () => {
 
   return (
     <section id="faq">
-      <div className="w-full p-4 sm:p-8 md:p-12 flex flex-col justify-center items-center gap-3">
+      <div className="w-full p-4 sm:p-8 md:p-12 flex flex-col justify-center items-center gap-3 mb-6 sm:mb-2">
 
         <h3 className="text-blue-500 font-bold">FAQs</h3>
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center">Frequently Asked Questions</h1>
