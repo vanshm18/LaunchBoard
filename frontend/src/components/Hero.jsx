@@ -1,6 +1,7 @@
 import { IoPlayCircleOutline } from "react-icons/io5";
 
 import hero from "../assets/hero.png"
+import { Link } from "react-router-dom";
 
 const Hero = () => {
   return (
@@ -15,7 +16,9 @@ const Hero = () => {
         <p className="text-gray-500 ml-1 font-medium">LaunchBoard helps small businesses track leads, manage customers and increase sales - all in one simple platform</p>
 
         <div className="flex flex-col sm:flex-row mt-6">
-          <button className="md:ml-2 sm:mr-4 h-10 md:h-11 w-full md:w-30 flex justify-center items-center px-4 py-2 text-sm text-white font-medium rounded-xl bg-blue-500 hover:bg-blue-600">Try Demo</button>
+          <Link to="/register"> 
+            <button className="md:ml-2 sm:mr-4 h-10 md:h-11 w-full md:w-30 flex justify-center items-center px-4 py-2 text-sm text-white font-medium rounded-xl bg-blue-500 hover:bg-blue-600">Try Demo</button>
+          </Link>
           <button className="group mt-2 sm:mt-0 sm:mx-2 h-10 md:h-11 w-full md:w-40 flex justify-center items-center px-4 py-2 font-medium rounded-xl bg-white border border-gray-300 text-black hover:bg-blue-500 hover:text-white">Watch Video
             <IoPlayCircleOutline className="ml-2 mt-0.5 text-xl text-blue-500 group-hover:text-white"/>
           </button>
