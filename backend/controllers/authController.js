@@ -5,11 +5,12 @@ const User = require('../models/user');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
-const generateToken = (userEmail) => {
+
+const generateToken = (userId) => {
   return jwt.sign(
-    { email: userEmail },
-    process.env.JWT_SECRET,      // JWT secret key
-    { expiresIn: process.env.JWT_EXPIRES_IN || "1d" }   // token expires in 1 day
+    { id: userId },
+    process.env.JWT_SECRET,
+    { expiresIn: process.env.JWT_EXPIRES_IN || "1d" }
   );
 };
 
@@ -42,11 +43,17 @@ const registerUser = async (req,res) => {
         });
 
         // Generate token
-        const token = generateToken(user.email);
+        const token = generateToken(user._id);
+
+        res.cookie("token", token, {
+          httpOnly: true,                 //It prevents JavaScript running in the browser from reading the cookie
+          secure: process.env.NODE_ENV === "production",  //the browser only sends the cookie over HTTPS. as it is deployed on vercel, render which uses HTTPS
+          sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",   // This allows the browser to send the cookie with cross-site requests, eg: vercel and render
+          maxAge: 24 * 60 * 60 * 1000      // 1 day in mili-seconds
+        }); 
 
         res.status(201).json({
             message: "Registration successful",
-            token,
             user: {
                 id: user._id,
                 name: user.name,
@@ -98,9 +105,15 @@ const loginUser = async (req, res) => {
     // Generate token
     const token = generateToken(user._id);
 
+    res.cookie("token", token, {
+      httpOnly: true,                 //It prevents JavaScript running in the browser from reading the cookie
+      secure: process.env.NODE_ENV === "production",  //the browser only sends the cookie over HTTPS. as it is deployed on vercel, render which uses HTTPS
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",   // This allows the browser to send the cookie with cross-site requests, eg: vercel and render
+      maxAge: 24 * 60 * 60 * 1000      // 1 day in mili-seconds
+    }); 
+
     res.status(200).json({
       message: "Login successful",
-      token,
       user: {
         id: user._id,
         name: user.name,
