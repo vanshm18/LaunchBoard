@@ -29,6 +29,7 @@ const Login = () => {
           headers: {
             "Content-Type": "application/json",
           },
+          credentials: "include",
           body: JSON.stringify(formData),
         }
       );
@@ -40,8 +41,6 @@ const Login = () => {
       }
 
       console.log("Login successful:", data);
-
-      sessionStorage.setItem("token", data.token);
 
       alert("Login successful!");
       navigate("/dashboard");
