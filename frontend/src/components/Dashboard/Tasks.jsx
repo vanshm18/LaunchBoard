@@ -1,98 +1,130 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const Tasks = () => {
-  const [tasks, setTasks] = useState([
-    {
-      id: 1,
-      title: "Follow up with Rahul Sharma",
-      date: "Today",
-      completed: false,
-    },
-    {
-      id: 2,
-      title: "Schedule meeting with Priya",
-      date: "Tomorrow",
-      completed: false,
-    },
-    {
-      id: 3,
-      title: "Update customer details",
-      date: "Nov 30",
-      completed: true,
-    },
-    {
-      id: 4,
-      title: "Contact new leads",
-      date: "Dec 1",
-      completed: false,
-    },
-  ]);
+  const [tasks, setTasks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const toggleTask = (id) => {
-    setTasks((prevTasks) =>
-      prevTasks.map((task) =>
-        task.id === id
-          ? { ...task, completed: !task.completed }
-          : task
-      )
-    );
+  const API_URL = `${import.meta.env.VITE_API_URL}/api/tasks`;
+
+  const priorityStyles = {
+    Low: "bg-gray-100 text-gray-600",
+    Medium: "bg-yellow-50 text-yellow-600",
+    High: "bg-red-50 text-red-600",
   };
+
+  const statusStyles = {
+    Pending: "bg-yellow-50 text-yellow-600",
+    "In Progress": "bg-blue-50 text-blue-600",
+  };
+
+  useEffect(() => {
+    const fetchTasks = async () => {
+      try {
+        const response = await fetch(API_URL, {
+          credentials: "include",
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Failed to fetch tasks");
+        }
+
+        const upcomingTasks = (data.tasks || [])
+          .filter((task) => task.status !== "Completed")
+          .sort((a, b) => {
+            if (!a.dueDate) return 1;
+            if (!b.dueDate) return -1;
+
+            return new Date(a.dueDate) - new Date(b.dueDate);
+          })
+          .slice(0, 5);
+
+        setTasks(upcomingTasks);
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTasks();
+  }, []);
 
   return (
     <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
-
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-lg font-semibold text-gray-800">
-          My Tasks
+      <div className="mb-6">
+        <h2 className="text-xl font-bold text-gray-800">
+          Upcoming Tasks
         </h2>
 
-        <button className="text-sm text-blue-500 hover:text-blue-600 font-medium">
-          View all
-        </button>
+        <p className="text-sm text-gray-500 mt-1">
+          Your pending tasks and deadlines.
+        </p>
       </div>
 
-      <div className="flex flex-col gap-5">
-        {tasks.map((task) => (
-          <div key={task.id} className="flex items-center gap-3">
+      {loading ? (
+        <p className="text-center py-6 text-gray-500">
+          Loading tasks...
+        </p>
+      ) : error ? (
+        <p className="text-center py-6 text-red-500">
+          {error}
+        </p>
+      ) : tasks.length === 0 ? (
+        <p className="text-center py-6 text-gray-500">
+          No pending tasks. You're all caught up!
+        </p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full text-left">
+            <thead>
+              <tr className="border-b border-gray-200 text-sm text-gray-500">
+                <th className="py-3 font-medium">Task</th>
+                <th className="py-3 font-medium">Due Date</th>
+                <th className="py-3 font-medium">Priority</th>
+                <th className="py-3 font-medium">Status</th>
+              </tr>
+            </thead>
 
-            <input
-              type="checkbox"
-              checked={task.completed}
-              onChange={() => toggleTask(task.id)}
-              className="w-4 h-4 accent-blue-500 cursor-pointer"
-            />
+            <tbody>
+              {tasks.map((task) => (
+                <tr
+                  key={task._id}
+                  className="border-b border-gray-100 text-sm"
+                >
+                  <td className="py-4 font-medium text-gray-800">
+                    {task.title}
+                  </td>
 
-            <div className="flex-1">
-              <p
-                className={`text-sm font-medium ${
-                  task.completed
-                    ? "line-through text-gray-400"
-                    : "text-gray-800"
-                }`}
-              >
-                {task.title}
-              </p>
+                  <td className="py-4 text-gray-500 whitespace-nowrap">
+                    {task.dueDate
+                      ? new Date(task.dueDate).toLocaleDateString()
+                      : "Not set"}
+                  </td>
 
-              <p className="text-xs text-gray-400 mt-1">
-                {task.date}
-              </p>
-            </div>
+                  <td className="py-4">
+                    <span
+                      className={`px-3 py-1 rounded-full text-xs font-medium ${priorityStyles[task.priority]}`}
+                    >
+                      {task.priority}
+                    </span>
+                  </td>
 
-            <span
-              className={`text-xs px-3 py-1 rounded-full ${
-                task.completed
-                  ? "bg-green-50 text-green-600"
-                  : "bg-blue-50 text-blue-600"
-              }`}
-            >
-              {task.completed ? "Completed" : "Pending"}
-            </span>
-
-          </div>
-        ))}
-      </div>
-
+                  <td className="py-4">
+                    <span
+                      className={`px-3 py-1 rounded-full text-xs font-medium ${statusStyles[task.status]}`}
+                    >
+                      {task.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 };

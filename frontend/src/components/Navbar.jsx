@@ -41,38 +41,37 @@ const Navbar = () => {
         />
       </div>
 
-      <aside
-        className={`fixed top-0 right-0 h-screen w-7/8 bg-white text-black z-50
-          transform transition-transform duration-300
-          ${sidebar ? "translate-x-0" : "translate-x-full"}
-          sm:hidden`}
-        >
-        <div className="flex flex-col gap-6 text-lg">
-          <div className="flex justify-between m-4 mb-0">
-            <img 
-              src={logo}
-              className="w-1/2 object-contain object-left" ></img>
-            <button onClick={() => setSidebar(false)} className="">
-              <IoClose className="text-2xl" />
-            </button>
-          </div>
-
-          <hr className="text-gray-400 mx-4"></hr>
-
-          <div className="flex justify-center m-4 ">
-            <Link to="/register" className="w-full">
-              <button className="w-full h-10 rounded-3xl bg-blue-500 text-xl text-gray-100">Sign In</button>
-            </Link>
-          </div>
-
-          <div className="flex flex-col ml-6 gap-6 font-semibold">
-            <a href="#features" onClick={() => setSidebar(false)}>Features</a>
-            <a href="#pricing" onClick={() => setSidebar(false)}>Pricing</a>
-            <a href="#testimonials" onClick={() => setSidebar(false)}>Testimonials</a>
-            <a href="#faq" onClick={() => setSidebar(false)}>FAQ</a>
-          </div>
+    <aside className={`fixed top-0 right-0 h-screen w-7/8 bg-white text-black z-50
+      transform transition-transform duration-300
+      ${sidebar ? "translate-x-0" : "translate-x-full"}
+      sm:hidden`}
+    >
+      <div className="flex flex-col gap-6 text-lg">
+        <div className="flex justify-between m-4 mb-0">
+          <img 
+            src={logo}
+            className="w-1/2 object-contain object-left" ></img>
+          <button onClick={() => setSidebar(false)}>
+            <IoClose className="text-2xl" />
+          </button>
         </div>
-      </aside>
+
+        <hr className="text-gray-400 mx-4"></hr>
+
+        <div className="flex justify-center m-4 ">
+          <Link to="/register" className="w-full">
+            <button className="w-full h-10 rounded-3xl bg-blue-500 text-xl text-gray-100">Sign In</button>
+          </Link>
+        </div>
+
+        <div className="flex flex-col ml-6 gap-6 font-semibold">
+          <a href="#features" onClick={() => setSidebar(false)}>Features</a>
+          <a href="#pricing" onClick={() => setSidebar(false)}>Pricing</a>
+          <a href="#testimonials" onClick={() => setSidebar(false)}>Testimonials</a>
+          <a href="#faq" onClick={() => setSidebar(false)}>FAQ</a>
+        </div>
+      </div>
+    </aside>
 
       {sidebar && (
         <div

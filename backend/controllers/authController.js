@@ -1,6 +1,3 @@
-const express = require('express');
-const app = express();
-
 const User = require('../models/user');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
@@ -8,18 +5,18 @@ const jwt = require('jsonwebtoken');
 
 const generateToken = (userId) => {
   return jwt.sign(
-    { id: userId },
+    { id: userId },              // payload which is extracted when jwt is verified in req
     process.env.JWT_SECRET,
     { expiresIn: process.env.JWT_EXPIRES_IN || "1d" }
   );
 };
 
-const registerUser = async (req,res) => {
+const registerUser = async (req,res, next) => {
     try {
         const {name, email, password} = req.body;
 
         if (!name || !email || !password) {
-            return res.status(400).json({
+            return res.status(400).json({                     // 400 - bad request / bad syntax
                 message: "Please provide all required fields"
             });
         }
@@ -28,7 +25,7 @@ const registerUser = async (req,res) => {
         const existingUser = await User.findOne({ email });
 
         if (existingUser) {
-            return res.status(409).json({
+            return res.status(409).json({          // 409 - state collision/mismatch
                 message: "User already exists"
             });
         }
@@ -62,16 +59,11 @@ const registerUser = async (req,res) => {
         });
     }
     catch (error) {
-        console.error("REGISTER ERROR:", error);
-
-        res.status(500).json({
-            message: "Server error",
-            error: error.message
-        });
+      next(error);
     }
 }
 
-const loginUser = async (req, res) => {
+const loginUser = async (req, res, next) => {
   try {
     const { email, password } = req.body;
 
@@ -121,12 +113,27 @@ const loginUser = async (req, res) => {
       }
     });
 
-  } catch (error) {
-    res.status(500).json({ message: "Server error" });
+  } 
+  catch (error) {
+    next(error);
   }
+};
+
+const logoutUser = (req, res) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    path: "/"
+  });
+
+  res.status(200).json({
+    message: "Logout successful"
+  });
 };
 
 module.exports = {
   registerUser,
-  loginUser
+  loginUser,
+  logoutUser,
 };

@@ -1,28 +1,41 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import logo from "../../assets/logo.png";
-import { MdOutlineTaskAlt } from "react-icons/md";
+import { MdOutlineTaskAlt, MdOutlineHistory } from "react-icons/md";
 import { LuLayoutDashboard } from "react-icons/lu";
-import { IoIosAnalytics } from "react-icons/io";
-import { MdOutlineSettings } from "react-icons/md";
-import { FaUser } from "react-icons/fa";
-import { FaUsers } from "react-icons/fa";
+import { FaUser, FaUsers } from "react-icons/fa";
 
 const Sidebar = () => {
+
   const navigate = useNavigate();
 
-  const navItems = [
-    { name: "Dashboard", path: "/dashboard", icon: <LuLayoutDashboard/> },
-    { name: "Leads", path: "/dashboard/leads", icon: <FaUser/> },
-    { name: "Customers", path: "/dashboard/customers", icon: <FaUsers/> },
-    { name: "Analytics", path: "/dashboard/analytics", icon: <IoIosAnalytics/> },
-    { name: "Tasks", path: "/dashboard/tasks", icon: <MdOutlineTaskAlt/> },
-    { name: "Settings", path: "/dashboard/settings", icon: <MdOutlineSettings/> },
-  ];
+  const handleLogout = async () => {
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/auth/logout`,
+        {
+          method: "POST",
+          credentials: "include"
+        }
+      );
 
-  const handleLogout = () => {
-    sessionStorage.removeItem("token");
-    navigate("/login");
+      if (response.ok) {
+        navigate("/");
+      } else {
+        alert("Logout failed. Please try again.");
+      }
+    } catch (error) {
+      console.error("Logout error:", error);
+      alert("Unable to logout. Please try again.");
+    }
   };
+
+  const navItems = [
+    { name: "Dashboard", path: "/dashboard", icon: <LuLayoutDashboard /> },
+    { name: "Leads", path: "/dashboard/leads", icon: <FaUser /> },
+    { name: "Customers", path: "/dashboard/customers", icon: <FaUsers /> },
+    { name: "Tasks", path: "/dashboard/tasks", icon: <MdOutlineTaskAlt /> },
+    { name: "Activities", path: "/dashboard/activities", icon: <MdOutlineHistory /> },
+  ];
 
   return (
     <aside className="fixed top-0 left-0 w-64 h-screen bg-blue-600 text-white flex flex-col p-5 overflow-y-auto">
@@ -57,7 +70,6 @@ const Sidebar = () => {
         ))}
       </nav>
 
-      {/* Logout */}
       <button
         onClick={handleLogout}
         className="flex items-center gap-4 px-4 py-3 rounded-xl text-blue-50 hover:bg-blue-400 transition"

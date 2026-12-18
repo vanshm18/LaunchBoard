@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import logo from "../assets/logo.png";
 import { Link, useNavigate } from "react-router-dom";
@@ -14,7 +13,7 @@ const Register = () => {
 
   const handleChange = (e) => {
     setFormData({
-      ...formData,
+      ...formData,          // ... copies the existing properties of an object into a new object as We don't want to lose the name and email when updating the password
       [e.target.name]: e.target.value,
     });
   };
@@ -26,18 +25,18 @@ const Register = () => {
       const response = await fetch(
         `${import.meta.env.VITE_API_URL}/api/auth/register`,
         {
-          method: "POST",
+          method: "POST",             // creating a new user
           headers: {
-            "Content-Type": "application/json",
+            "Content-Type": "application/json",       // it tells that we are sending json data
           },
-          credentials: "include",
-          body: JSON.stringify(formData),
+          credentials: "include",                     // tells the browser to include credentials such as cookies in cross-origin requests and accept applicable cookies from the response.
+          body: JSON.stringify(formData),             // formData is a Javascript object. so this line converts object into JSON format.
         }
       );
 
-      const data = await response.json();
+      const data = await response.json();            // backend sends a response in json. so response.json() converts json back to Javascript object. 
 
-      if (!response.ok) {
+      if (!response.ok) {                           //response.ok is a property provided by the Fetch API. true means successful and false means unsuccessful response
         throw new Error(data.message || "Registration failed");
       }
 

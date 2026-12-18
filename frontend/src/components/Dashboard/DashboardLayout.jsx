@@ -1,7 +1,7 @@
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
 
-const DashboardLayout = ({ children }) => {
+const DashboardLayout = ({ children }) => {          // children such as leads page as written in App.jsx
   return (
     <div className="min-h-screen bg-gray-50">
       <Sidebar />

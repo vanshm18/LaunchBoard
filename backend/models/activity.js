@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const activitySchema = new mongoose.Schema(
@@ -15,24 +16,20 @@ const activitySchema = new mongoose.Schema(
       ],
       required: true,
     },
-
     description: {
       type: String,
       required: true,
       trim: true,
     },
-
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
     },
-
     relatedModel: {
       type: String,
       enum: ["Lead", "Customer"],
     },
-
     relatedId: {
       type: mongoose.Schema.Types.ObjectId,
       refPath: "relatedModel",
