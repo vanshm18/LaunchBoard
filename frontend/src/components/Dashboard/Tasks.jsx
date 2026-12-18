@@ -53,9 +53,9 @@ const Tasks = () => {
   }, []);
 
   return (
-    <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
-      <div className="mb-6">
-        <h2 className="text-xl font-bold text-gray-800">
+    <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 sm:p-6 min-w-0">
+      <div className="mb-5 sm:mb-6">
+        <h2 className="text-lg sm:text-xl font-bold text-gray-800">
           Upcoming Tasks
         </h2>
 
@@ -69,7 +69,7 @@ const Tasks = () => {
           Loading tasks...
         </p>
       ) : error ? (
-        <p className="text-center py-6 text-red-500">
+        <p className="text-center py-6 text-red-500 wrap-break-word">
           {error}
         </p>
       ) : tasks.length === 0 ? (
@@ -78,12 +78,12 @@ const Tasks = () => {
         </p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-left">
+          <table className="w-full min-w-137.5 text-left">
             <thead>
               <tr className="border-b border-gray-200 text-sm text-gray-500">
-                <th className="py-3 font-medium">Task</th>
-                <th className="py-3 font-medium">Due Date</th>
-                <th className="py-3 font-medium">Priority</th>
+                <th className="py-3 pr-4 font-medium">Task</th>
+                <th className="py-3 pr-4 font-medium">Due Date</th>
+                <th className="py-3 pr-4 font-medium">Priority</th>
                 <th className="py-3 font-medium">Status</th>
               </tr>
             </thead>
@@ -94,19 +94,19 @@ const Tasks = () => {
                   key={task._id}
                   className="border-b border-gray-100 text-sm"
                 >
-                  <td className="py-4 font-medium text-gray-800">
+                  <td className="py-4 pr-4 font-medium text-gray-800 max-w-48 truncate">
                     {task.title}
                   </td>
 
-                  <td className="py-4 text-gray-500 whitespace-nowrap">
+                  <td className="py-4 pr-4 text-gray-500 whitespace-nowrap">
                     {task.dueDate
                       ? new Date(task.dueDate).toLocaleDateString()
                       : "Not set"}
                   </td>
 
-                  <td className="py-4">
+                  <td className="py-4 pr-4">
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-medium ${priorityStyles[task.priority]}`}
+                      className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap ${priorityStyles[task.priority]}`}
                     >
                       {task.priority}
                     </span>
@@ -114,7 +114,7 @@ const Tasks = () => {
 
                   <td className="py-4">
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-medium ${statusStyles[task.status]}`}
+                      className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap ${statusStyles[task.status]}`}
                     >
                       {task.status}
                     </span>

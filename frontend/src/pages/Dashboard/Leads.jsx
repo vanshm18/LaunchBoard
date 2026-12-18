@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
-import { FaPencilAlt, FaTrash } from "react-icons/fa";
-import { FaUserPlus } from "react-icons/fa";
+import { FaPencilAlt, FaTrash, FaUserPlus } from "react-icons/fa";
 
 const Leads = () => {
   const [leads, setLeads] = useState([]);
@@ -8,7 +7,6 @@ const Leads = () => {
   const [error, setError] = useState("");
 
   const [editingLead, setEditingLead] = useState(null);
-
   const [showForm, setShowForm] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -27,7 +25,6 @@ const Leads = () => {
     Lost: "bg-red-50 text-red-600",
   };
 
-  // Fetch leads from backend
   const fetchLeads = async () => {
     try {
       const response = await fetch(
@@ -52,7 +49,6 @@ const Leads = () => {
     }
   };
 
-  // Fetch leads when component loads
   useEffect(() => {
     fetchLeads();
   }, []);
@@ -64,9 +60,6 @@ const Leads = () => {
     });
   };
 
-  // Add lead (currently local state only)
-  
-  
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -113,7 +106,6 @@ const Leads = () => {
 
       setEditingLead(null);
       setShowForm(false);
-
     } catch (error) {
       alert(error.message);
     }
@@ -134,79 +126,90 @@ const Leads = () => {
     setShowForm(true);
   };
 
+  const handleDelete = async (leadId) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this lead?"
+    );
 
-const handleDelete = async (leadId) => {
-  const confirmDelete = window.confirm(
-    "Are you sure you want to delete this lead?"
-  );
+    if (!confirmDelete) return;
 
-  if (!confirmDelete) return;
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/leads/${leadId}`,
+        {
+          method: "DELETE",
+          credentials: "include",
+        }
+      );
 
-  try {
-    const response = await fetch(
-      `${import.meta.env.VITE_API_URL}/api/leads/${leadId}`,
-      {
-        method: "DELETE",
-        credentials: "include",
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to delete lead");
       }
-    );
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || "Failed to delete lead");
+      setLeads((prevLeads) =>
+        prevLeads.filter((lead) => lead._id !== leadId)
+      );
+    } catch (error) {
+      alert(error.message);
     }
+  };
 
-    setLeads((prevLeads) =>
-      prevLeads.filter((lead) => lead._id !== leadId)
+  const handleConvert = async (leadId) => {
+    const confirmConvert = window.confirm(
+      "Are you sure you want to convert this lead into a customer?"
     );
 
-  } catch (error) {
-    alert(error.message);
-  }
-};
+    if (!confirmConvert) return;
 
-const handleConvert = async (leadId) => {
-  const confirmConvert = window.confirm(
-    "Are you sure you want to convert this lead into a customer?"
-  );
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/leads/${leadId}/convert`,
+        {
+          method: "POST",
+          credentials: "include",
+        }
+      );
 
-  if (!confirmConvert) return;
+      const data = await response.json();
 
-  try {
-    const response = await fetch(
-      `${import.meta.env.VITE_API_URL}/api/leads/${leadId}/convert`,
-      {
-        method: "POST",
-        credentials: "include",
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to convert lead");
       }
-    );
 
-    const data = await response.json();
+      setLeads((prevLeads) =>
+        prevLeads.map((lead) =>
+          lead._id === leadId
+            ? { ...lead, status: "Converted" }
+            : lead
+        )
+      );
 
-    if (!response.ok) {
-      throw new Error(data.message || "Failed to convert lead");
+      alert("Lead converted into customer successfully!");
+    } catch (error) {
+      alert(error.message);
     }
+  };
 
-    setLeads((prevLeads) =>
-      prevLeads.map((lead) =>
-        lead._id === leadId
-          ? { ...lead, status: "Converted" }
-          : lead
-      )
-    );
-
-    alert("Lead converted into customer successfully!");
-  } catch (error) {
-    alert(error.message);
-  }
-};
+  const resetForm = () => {
+    setShowForm(false);
+    setEditingLead(null);
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      company: "",
+      status: "New",
+      source: "Other",
+    });
+  };
 
   return (
-    <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+    <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 sm:p-6 min-w-0">
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
           <h2 className="text-xl font-bold text-gray-800">Leads</h2>
           <p className="text-sm text-gray-500 mt-1">
@@ -227,7 +230,7 @@ const handleConvert = async (leadId) => {
               source: "Other",
             });
           }}
-          className="bg-blue-500 hover:bg-blue-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium"
+          className="bg-blue-500 hover:bg-blue-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium w-full sm:w-auto"
         >
           Add Lead
         </button>
@@ -237,14 +240,13 @@ const handleConvert = async (leadId) => {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="bg-gray-50 border border-gray-200 rounded-xl p-5 mb-6"
+          className="bg-gray-50 border border-gray-200 rounded-xl p-4 sm:p-5 mb-6"
         >
           <h3 className="font-semibold text-gray-800 mb-4">
             {editingLead ? "Edit Lead" : "Add New Lead"}
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-
             <input
               type="text"
               name="name"
@@ -252,7 +254,7 @@ const handleConvert = async (leadId) => {
               onChange={handleChange}
               placeholder="Full Name"
               required
-              className="border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full min-w-0 border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
             />
 
             <input
@@ -262,7 +264,7 @@ const handleConvert = async (leadId) => {
               onChange={handleChange}
               placeholder="Email Address"
               required
-              className="border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full min-w-0 border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
             />
 
             <input
@@ -271,7 +273,7 @@ const handleConvert = async (leadId) => {
               value={formData.phone}
               onChange={handleChange}
               placeholder="Phone Number"
-              className="border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full min-w-0 border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
             />
 
             <input
@@ -280,14 +282,14 @@ const handleConvert = async (leadId) => {
               value={formData.company}
               onChange={handleChange}
               placeholder="Company Name"
-              className="border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full min-w-0 border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
             />
 
             <select
               name="status"
               value={formData.status}
               onChange={handleChange}
-              className="border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full min-w-0 border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="New">New</option>
               <option value="Contacted">Contacted</option>
@@ -299,7 +301,7 @@ const handleConvert = async (leadId) => {
               name="source"
               value={formData.source}
               onChange={handleChange}
-              className="border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full min-w-0 border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="Website">Website</option>
               <option value="Referral">Referral</option>
@@ -307,24 +309,12 @@ const handleConvert = async (leadId) => {
               <option value="Advertisement">Advertisement</option>
               <option value="Other">Other</option>
             </select>
-
           </div>
 
-          <div className="flex justify-end gap-3 mt-5">
+          <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 mt-5">
             <button
               type="button"
-              onClick={() => {
-                setShowForm(false);
-                setEditingLead(null);
-                setFormData({
-                  name: "",
-                  email: "",
-                  phone: "",
-                  company: "",
-                  status: "New",
-                  source: "Other",
-                });
-              }}
+              onClick={resetForm}
               className="px-4 py-2 rounded-lg border border-gray-300 text-gray-600"
             >
               Cancel
@@ -342,13 +332,12 @@ const handleConvert = async (leadId) => {
 
       {/* Leads Table */}
       <div className="overflow-x-auto">
-
         {loading ? (
           <p className="text-center py-6 text-gray-500">
             Loading leads...
           </p>
         ) : error ? (
-          <p className="text-center py-6 text-red-500">
+          <p className="text-center py-6 text-red-500 wrap-break-word">
             {error}
           </p>
         ) : leads.length === 0 ? (
@@ -356,54 +345,55 @@ const handleConvert = async (leadId) => {
             No leads found. Add your first lead!
           </p>
         ) : (
-          <table className="w-full text-left">
+          <table className="w-full min-w-212.5 text-left">
             <thead>
               <tr className="border-b border-gray-200 text-sm text-gray-500">
-                <th className="py-4 font-medium">Name</th>
-                <th className="py-4 font-medium">Email</th>
-                <th className="py-4 font-medium">Phone</th>
-                <th className="py-4 font-medium">Company</th>
-                <th className="py-4 font-medium">Status</th>
-                <th className="py-4 font-medium">Source</th>
+                <th className="py-4 pr-4 font-medium">Name</th>
+                <th className="py-4 pr-4 font-medium">Email</th>
+                <th className="py-4 pr-4 font-medium">Phone</th>
+                <th className="py-4 pr-4 font-medium">Company</th>
+                <th className="py-4 pr-4 font-medium">Status</th>
+                <th className="py-4 pr-4 font-medium">Source</th>
                 <th className="py-4 font-medium text-center">Actions</th>
               </tr>
             </thead>
 
             <tbody>
               {leads.map((lead) => (
-                <tr key={lead._id} className="border-b border-gray-100 text-sm">
-                  <td className="py-4 font-medium text-gray-800">
+                <tr
+                  key={lead._id}
+                  className="border-b border-gray-100 text-sm"
+                >
+                  <td className="py-4 pr-4 font-medium text-gray-800 whitespace-nowrap">
                     {lead.name}
                   </td>
 
-                  <td className="py-4 text-gray-500">
+                  <td className="py-4 pr-4 text-gray-500">
                     {lead.email || "-"}
                   </td>
 
-                  <td className="py-4 text-gray-500">
+                  <td className="py-4 pr-4 text-gray-500 whitespace-nowrap">
                     {lead.phone || "-"}
                   </td>
 
-                  <td className="py-4 text-gray-500">
+                  <td className="py-4 pr-4 text-gray-500">
                     {lead.company || "-"}
                   </td>
 
-                  <td className="py-4">
+                  <td className="py-4 pr-4">
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-medium ${statusStyles[lead.status]}`}
+                      className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap ${statusStyles[lead.status]}`}
                     >
                       {lead.status}
                     </span>
                   </td>
 
-                  <td className="py-4 text-gray-500">
+                  <td className="py-4 pr-4 text-gray-500 whitespace-nowrap">
                     {lead.source || "Other"}
                   </td>
-                  
-                  <td className="py-4">
-                    <div className="flex items-center justify-around gap-1">
 
-                      {/* Edit */}
+                  <td className="py-4">
+                    <div className="flex items-center justify-around gap-3">
                       <button
                         onClick={() => handleEdit(lead)}
                         className="text-blue-600 hover:text-blue-800 cursor-pointer"
@@ -412,7 +402,6 @@ const handleConvert = async (leadId) => {
                         <FaPencilAlt size={15} />
                       </button>
 
-                      {/* Delete */}
                       <button
                         onClick={() => handleDelete(lead._id)}
                         className="text-red-500 hover:text-red-700 cursor-pointer"
@@ -421,7 +410,6 @@ const handleConvert = async (leadId) => {
                         <FaTrash size={15} />
                       </button>
 
-                      {/* Convert to Customer */}
                       <button
                         onClick={() => handleConvert(lead._id)}
                         disabled={lead.status === "Converted"}
@@ -430,16 +418,13 @@ const handleConvert = async (leadId) => {
                       >
                         <FaUserPlus size={15} />
                       </button>
-
                     </div>
                   </td>
-
                 </tr>
               ))}
             </tbody>
           </table>
         )}
-
       </div>
     </div>
   );

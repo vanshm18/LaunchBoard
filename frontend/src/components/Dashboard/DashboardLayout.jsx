@@ -1,15 +1,21 @@
+import { useState } from "react";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
 
-const DashboardLayout = ({ children }) => {          // children such as leads page as written in App.jsx
+const DashboardLayout = ({ children }) => {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-gray-50">
-      <Sidebar />
+      <Sidebar
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
 
-      <div className="ml-64 min-h-screen flex flex-col">
-        <Topbar />
+      <div className="min-h-screen flex flex-col lg:ml-64">
+        <Topbar onMenuClick={() => setSidebarOpen(true)} />
 
-        <main className="p-8">
+        <main className="p-4 sm:p-6 lg:p-8 min-w-0">
           {children}
         </main>
       </div>

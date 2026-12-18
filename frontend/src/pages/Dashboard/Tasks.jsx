@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { FaPencilAlt, FaTrash } from "react-icons/fa";
 
@@ -166,7 +165,6 @@ const Tasks = () => {
     }
   };
 
-
   // Update Task Status
   const handleStatusChange = async (id, newStatus) => {
     try {
@@ -198,10 +196,10 @@ const Tasks = () => {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+    <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 sm:p-6 min-w-0">
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
           <h2 className="text-xl font-bold text-gray-800">
             Tasks
@@ -228,7 +226,7 @@ const Tasks = () => {
               setShowForm(true);
             }
           }}
-          className="bg-blue-500 hover:bg-blue-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium"
+          className="w-full sm:w-auto bg-blue-500 hover:bg-blue-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium"
         >
           Add Task
         </button>
@@ -238,16 +236,16 @@ const Tasks = () => {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="bg-gray-50 border border-gray-200 rounded-xl p-5 mb-6"
+          className="bg-gray-50 border border-gray-200 rounded-xl p-4 sm:p-5 mb-6"
         >
           <h3 className="font-semibold text-gray-800 mb-4">
-          {editingId ? "Edit Task" : "Add New Task"}
+            {editingId ? "Edit Task" : "Add New Task"}
           </h3>
 
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium mb-1">
-              Task Title
+                Task Title
               </label>
               <input
                 type="text"
@@ -256,13 +254,13 @@ const Tasks = () => {
                 onChange={handleChange}
                 placeholder="Enter task title"
                 required
-                className="w-full border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full min-w-0 border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium mb-1">
-              Description
+                Description
               </label>
               <textarea
                 name="description"
@@ -270,7 +268,7 @@ const Tasks = () => {
                 onChange={handleChange}
                 placeholder="Enter task description"
                 rows="3"
-                className="w-full border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full min-w-0 border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
@@ -284,19 +282,19 @@ const Tasks = () => {
                   name="dueDate"
                   value={formData.dueDate}
                   onChange={handleChange}
-                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full min-w-0 border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-medium mb-1">
-                    Priority
+                  Priority
                 </label>
                 <select
                   name="priority"
                   value={formData.priority}
                   onChange={handleChange}
-                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full min-w-0 border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="Low">Low</option>
                   <option value="Medium">Medium</option>
@@ -306,13 +304,13 @@ const Tasks = () => {
 
               <div>
                 <label className="block text-sm font-medium mb-1">
-                    Status
+                  Status
                 </label>
                 <select
                   name="status"
                   value={formData.status}
                   onChange={handleChange}
-                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full min-w-0 border border-gray-200 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="Pending">Pending</option>
                   <option value="In Progress">In Progress</option>
@@ -322,7 +320,7 @@ const Tasks = () => {
             </div>
           </div>
 
-          <div className="flex justify-start gap-3 mt-5">
+          <div className="flex flex-col-reverse sm:flex-row justify-start gap-3 mt-5">
             <button
               type="button"
               onClick={resetForm}
@@ -339,7 +337,7 @@ const Tasks = () => {
             </button>
           </div>
         </form>
-        )}
+      )}
 
       {/* Tasks Table */}
       <div className="overflow-x-auto">
@@ -349,7 +347,7 @@ const Tasks = () => {
             Loading tasks...
           </p>
         ) : error ? (
-          <p className="text-center py-6 text-red-500">
+          <p className="text-center py-6 text-red-500 wrap-break-word">
             {error}
           </p>
         ) : tasks.length === 0 ? (
@@ -357,13 +355,13 @@ const Tasks = () => {
             No tasks found. Add your first task!
           </p>
         ) : (
-          <table className="w-full text-left">
+          <table className="w-full min-w-187.5 text-left">
             <thead>
               <tr className="border-b border-gray-200 text-sm text-gray-500">
-                <th className="py-4 font-medium">Title</th>
-                <th className="py-4 font-medium">Due Date</th>
-                <th className="py-4 font-medium">Priority</th>
-                <th className="py-4 font-medium">Status</th>
+                <th className="py-4 pr-4 font-medium">Title</th>
+                <th className="py-4 pr-4 font-medium whitespace-nowrap">Due Date</th>
+                <th className="py-4 pr-4 font-medium">Priority</th>
+                <th className="py-4 pr-4 font-medium">Status</th>
                 <th className="py-4 font-medium text-center">Actions</th>
               </tr>
             </thead>
@@ -374,36 +372,36 @@ const Tasks = () => {
                   key={task._id}
                   className="border-b border-gray-100 text-sm"
                 >
-                  <td className="py-4 font-medium text-gray-800">
-                    <p>{task.title}</p>
+                  <td className="py-4 pr-4 font-medium text-gray-800 max-w-xs">
+                    <p className="wrap-break-word">{task.title}</p>
                     {task.description && (
-                      <p className="text-xs text-gray-500 mt-1 font-normal">
+                      <p className="text-xs text-gray-500 mt-1 font-normal wrap-break-word">
                         {task.description}
                       </p>
                     )}
                   </td>
 
-                  <td className="py-4 text-gray-500">
+                  <td className="py-4 pr-4 text-gray-500 whitespace-nowrap">
                     {task.dueDate
                       ? new Date(task.dueDate).toLocaleDateString()
                       : "-"}
                   </td>
 
-                  <td className="py-4">
+                  <td className="py-4 pr-4">
                     <span
-                      className={`px-3 py-1 rounded-full text-xs font-medium ${priorityStyles[task.priority]}`}
+                      className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap ${priorityStyles[task.priority]}`}
                     >
                       {task.priority}
                     </span>
                   </td>
-                  
-                  <td className="py-4">
+
+                  <td className="py-4 pr-4">
                     <select
                       value={task.status}
                       onChange={(e) =>
                         handleStatusChange(task._id, e.target.value)
                       }
-                      className={`px-3 py-1.5 rounded-full text-xs font-medium outline-none cursor-pointer ${statusStyles[task.status]}`}
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium outline-none cursor-pointer whitespace-nowrap ${statusStyles[task.status]}`}
                     >
                       <option value="Pending">Pending</option>
                       <option value="In Progress">In Progress</option>
@@ -413,7 +411,6 @@ const Tasks = () => {
 
                   <td className="py-4">
                     <div className="flex items-center justify-center gap-4">
-
                       <button
                         onClick={() => handleEdit(task)}
                         className="text-blue-600 hover:text-blue-800 cursor-pointer"
@@ -429,7 +426,6 @@ const Tasks = () => {
                       >
                         <FaTrash size={15} />
                       </button>
-
                     </div>
                   </td>
                 </tr>

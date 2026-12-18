@@ -60,8 +60,8 @@ const RecentActivity = () => {
   }, []);
 
   return (
-    <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
-      <div className="flex justify-between items-center mb-6">
+    <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4 sm:p-6 min-w-0">
+      <div className="flex justify-between items-center mb-5 sm:mb-6">
         <h2 className="text-lg font-semibold text-gray-800">
           Recent Activity
         </h2>
@@ -72,7 +72,7 @@ const RecentActivity = () => {
           Loading activities...
         </p>
       ) : error ? (
-        <p className="text-sm text-red-500 text-center py-6">
+        <p className="text-sm text-red-500 text-center py-6 wrap-break-word">
           {error}
         </p>
       ) : activities.length === 0 ? (
@@ -84,18 +84,18 @@ const RecentActivity = () => {
           {activities.map((activity) => (
             <div
               key={activity._id}
-              className="flex items-start gap-4"
+              className="flex items-start gap-3 sm:gap-4 min-w-0"
             >
-              <div className="w-10 h-10 shrink-0 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
                 {getActivityIcon(activity.type)}
               </div>
 
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <h3 className="text-sm font-semibold text-gray-800">
                   {activity.type}
                 </h3>
 
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-gray-500 mt-1 wrap-break-word">
                   {activity.description}
                 </p>
 

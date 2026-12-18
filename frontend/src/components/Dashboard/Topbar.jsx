@@ -1,9 +1,9 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { IoIosSearch } from "react-icons/io";
+import { FaBars } from "react-icons/fa6";
 
-const Topbar = () => {
+const Topbar = ({ onMenuClick }) => {
   const navigate = useNavigate();
 
   const [search, setSearch] = useState("");
@@ -16,7 +16,6 @@ const Topbar = () => {
 
   const API_URL = import.meta.env.VITE_API_URL;
 
-  // Fetch logged-in user and search data
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -51,7 +50,6 @@ const Topbar = () => {
     fetchData();
   }, [API_URL]);
 
-  // Search across leads, customers and tasks
   const query = search.trim().toLowerCase();
 
   const results = query
@@ -96,34 +94,42 @@ const Topbar = () => {
   };
 
   return (
-    <header className="h-20 bg-white border-b border-gray-200 flex items-center justify-between px-8">
+    <header className="min-h-20 bg-white border-b border-gray-200 flex items-center gap-3 px-4 sm:px-6 lg:px-8 justify-between">
+
+      {/* Mobile Menu Button */}
+      <button
+        onClick={onMenuClick}
+        className="text-xl text-gray-700 lg:hidden shrink-0"
+      >
+        <FaBars />
+      </button>
 
       {/* Search Bar */}
-      <div className="relative flex w-96 bg-gray-100 rounded-xl">
-        <IoIosSearch className="m-4 text-xl text-gray-500" />
+      <div className="relative flex flex-1 max-w-96 min-w-0 bg-gray-100 rounded-xl">
+        <IoIosSearch className="m-3 sm:m-4 text-xl text-gray-500 shrink-0" />
 
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search leads, customers, tasks..."
-          className="w-full bg-transparent rounded-xl py-3 pr-4 text-sm outline-none"
+          placeholder="Search..."
+          className="w-full min-w-0 bg-transparent rounded-xl py-3 pr-2 sm:pr-4 text-sm outline-none"
         />
 
         {/* Search Results */}
         {query && (
-          <div className="absolute top-full left-0 mt-2 w-full bg-white rounded-xl shadow-lg border border-gray-200 z-50 overflow-hidden">
+          <div className="absolute top-full left-0 mt-2 w-full min-w-64 bg-white rounded-xl shadow-lg border border-gray-200 z-50 overflow-hidden">
             {results.length > 0 ? (
               results.map((item, index) => (
                 <button
                   key={`${item.type}-${index}`}
                   onClick={() => handleResultClick(item.path)}
-                  className="w-full flex items-center justify-between px-4 py-3 text-left hover:bg-gray-50 transition"
+                  className="w-full flex items-center justify-between gap-2 px-4 py-3 text-left hover:bg-gray-50 transition"
                 >
-                  <span className="text-sm text-gray-800">
+                  <span className="text-sm text-gray-800 truncate">
                     {item.name}
                   </span>
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs text-gray-400 shrink-0">
                     {item.type}
                   </span>
                 </button>
@@ -138,12 +144,12 @@ const Topbar = () => {
       </div>
 
       {/* User Profile */}
-      <div className="flex items-center gap-3 mr-4">
-        <div className="w-10 h-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-semibold">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="w-9 h-9 sm:w-10 sm:h-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-semibold">
           {userName.charAt(0).toUpperCase()}
         </div>
 
-        <p className="text-sm font-semibold text-gray-800">
+        <p className="hidden sm:block text-sm font-semibold text-gray-800 max-w-32 truncate">
           {userName}
         </p>
       </div>
