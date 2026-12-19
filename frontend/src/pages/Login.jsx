@@ -5,6 +5,8 @@ import { Link, useNavigate } from "react-router-dom";
 const Login = () => {
   const navigate = useNavigate();
 
+  const [loading, setLoading] = useState(false);
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -19,6 +21,10 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (loading) return;
+
+    setLoading(true);
 
     try {
       const response = await fetch(
@@ -47,6 +53,8 @@ const Login = () => {
     } catch (error) {
       console.error("Login error:", error);
       alert(error.message);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -88,6 +96,7 @@ const Login = () => {
               onChange={handleChange}
               placeholder="Enter your email"
               required
+              disabled={loading}
               className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
             />
           </div>
@@ -105,6 +114,7 @@ const Login = () => {
               onChange={handleChange}
               placeholder="Enter your password"
               required
+              disabled={loading}
               className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-blue-400"
             />
           </div>
@@ -112,9 +122,17 @@ const Login = () => {
           {/* Submit */}
           <button
             type="submit"
-            className="w-full mt-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition duration-200"
+            disabled={loading}
+            className="w-full mt-2 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold py-3 rounded-xl transition duration-200 flex items-center justify-center gap-2"
           >
-            Sign In →
+            {loading ? (
+              <>
+                <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                Connecting to LaunchBoard...
+              </>
+            ) : (
+              "Sign In →"
+            )}
           </button>
 
           {/* Register Link */}
