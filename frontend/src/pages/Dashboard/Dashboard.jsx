@@ -70,56 +70,34 @@ const Dashboard = () => {
     fetchDashboardData();
   }, []);
 
-  // Loading Screen
-  if (loading) {
-    return (
-      <DashboardLayout>
-        <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
-
-          <div className="w-12 h-12 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
-
-          <h2 className="text-xl font-semibold text-gray-800 mt-6">
-            Connecting to LaunchBoard...
-          </h2>
-
-          <p className="text-sm text-gray-500 mt-2 max-w-sm">
-            Please wait while we load your dashboard.
-            The server may take a moment to wake up.
-          </p>
-
-        </div>
-      </DashboardLayout>
-    );
-  }
-
   return (
     <DashboardLayout>
       {/* Statistics Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
         <StatCard
           title="Total Leads"
-          value={stats.leads}
+          value={loading ? "..." : stats.leads}
           description="All registered leads"
           icon={<FaUser />}
         />
 
         <StatCard
           title="Total Customers"
-          value={stats.customers}
+          value={loading ? "..." : stats.customers}
           description="All registered customers"
           icon={<FaUsers />}
         />
 
         <StatCard
           title="Pending Tasks"
-          value={stats.pendingTasks}
+          value={loading ? "..." : stats.pendingTasks}
           description="Tasks awaiting completion"
           icon={<FaTasks />}
         />
 
         <StatCard
           title="Completed Tasks"
-          value={stats.completedTasks}
+          value={loading ? "..." : stats.completedTasks}
           description="Successfully completed tasks"
           icon={<FaCheckCircle />}
         />
